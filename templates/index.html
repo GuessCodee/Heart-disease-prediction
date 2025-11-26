@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardiovascular Risk Assessment</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <!-- Left card -->
+    <div class="left-card">
+      <div class="illustration">
+        <div class="circle"></div>
+        <div class="body"></div>
+      </div>
+      <p class="quote">
+        "We analyze your data with precision to give you the most reliable risk prediction."
+      </p>
+      <small>All data remains confidential.</small>
+    </div>
+
+    <!-- Right card -->
+    <div class="right-card">
+<a href="/logout" style="color:white; float:right;">🚪 Logout</a>
+      <h1>❤️ Cardiovascular Risk Assessment</h1>
+      <form id="riskForm">
+        <label>Age (years)</label>
+        <input type="number" name="age" required>
+
+        <label>Gender</label>
+        <select name="gender" required>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+
+        <label>Height (cm)</label>
+        <input type="number" name="height" required>
+
+        <label>Weight (kg)</label>
+        <input type="number" name="weight" required>
+
+        <label>Systolic BP (mmHg)</label>
+        <input type="number" name="systolic_bp" required>
+
+        <label>Diastolic BP (mmHg)</label>
+        <input type="number" name="diastolic_bp" required>
+
+        <label>Cholesterol</label>
+        <select name="cholesterol">
+          <option>Normal</option>
+          <option>Above Normal</option>
+          <option>Well Above Normal</option>
+        </select>
+
+        <label>Glucose</label>
+        <select name="gluc">
+          <option>Normal</option>
+          <option>Above Normal</option>
+          <option>Well Above Normal</option>
+        </select>
+
+        <label>Physically Active?</label>
+        <select name="active">
+          <option>Yes</option>
+          <option>No</option>
+        </select>
+
+        <label>Smokes?</label>
+        <select name="smoke">
+          <option>No</option>
+          <option>Yes</option>
+        </select>
+
+        <label>Drinks Alcohol?</label>
+        <select name="alco">
+          <option>No</option>
+          <option>Yes</option>
+        </select>
+
+        <button type="submit" class="analyze-btn">⚡ Analyze Risk Factors</button>
+      </form>
+
+      <div id="result"></div>
+
+      <a href="/history" class="history-btn">📊 View History</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("riskForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      const data = {};
+      formData.forEach((v, k) => data[k] = v);
+
+      let res = await fetch("/predict", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+      });
+      let result = await res.json();
+      document.getElementById("result").innerHTML = result.prediction ?
+        `<p class="${result.prediction.includes('No') ? 'safe' : 'danger'}">${result.prediction}</p>` :
+        `<p class="danger">Error: ${result.error}</p>`;
+    });
+  </script>
+
+
+</body>
+</html>

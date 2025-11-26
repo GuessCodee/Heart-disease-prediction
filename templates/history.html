@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prediction History</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar {
+      background-color: #1e1e1e;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      box-shadow: 0 2px 10px rgba(255, 76, 76, 0.4);
+    }
+    .navbar a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 15px;
+      font-weight: bold;
+    }
+    .navbar a:hover {
+      color: #ff4c4c;
+    }
+
+    .navbar span {
+      font-weight: bold;
+      color: #ff4c4c;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ff4c4c;
+      margin-top: 20px;
+    }
+
+    table {
+      width: 95%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background: #1e1e1e;
+      box-shadow: 0px 0px 10px rgba(255, 76, 76, 0.5);
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #333;
+      text-align: center;
+    }
+
+    th {
+      background: #ff4c4c;
+      color: #fff;
+    }
+
+    tr:nth-child(even) {
+      background: #2a2a2a;
+    }
+
+    tr:hover {
+      background: #3a3a3a;
+    }
+
+    .no-data {
+      text-align: center;
+      margin-top: 40px;
+      color: #aaa;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="navbar">
+  <span>👤 {{ username }}</span>
+  <div>
+    <a href="/">Home</a>
+    <a href="/logout">Logout</a>
+  </div>
+</div>
+
+<h1>📊 Prediction History</h1>
+
+{% if records and records|length > 0 %}
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Age</th>
+    <th>Gender</th>
+    <th>Height</th>
+    <th>Weight</th>
+    <th>Systolic BP</th>
+    <th>Diastolic BP</th>
+    <th>Cholesterol</th>
+    <th>Glucose</th>
+    <th>Smoke</th>
+    <th>Alcohol</th>
+    <th>Active</th>
+    <th>Prediction</th>
+    <th>Date</th>
+  </tr>
+
+  {% for row in records %}
+  <tr>
+    <td>{{ row.id }}</td>
+    <td>{{ row.age }}</td>
+    <td>{{ 'Male' if row.gender == 1 else 'Female' }}</td>
+    <td>{{ row.height }}</td>
+    <td>{{ row.weight }}</td>
+    <td>{{ row.ap_hi }}</td>
+    <td>{{ row.ap_lo }}</td>
+    <td>{{ row.cholesterol }}</td>
+    <td>{{ row.gluc }}</td>
+    <td>{{ row.smoke }}</td>
+    <td>{{ row.alco }}</td>
+    <td>{{ row.active }}</td>
+    <td>{{ row.prediction }}</td>
+    <td>{{ row.created_at }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% else %}
+<p class="no-data">No history found yet. Try making a prediction!</p>
+{% endif %}
+
+</body>
+</html>

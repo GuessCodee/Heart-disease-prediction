@@ -1,0 +1,128 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f9fc;
+  margin: 0;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  display: flex;
+  max-width: 1100px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+/* Left card */
+.left-card {
+  flex: 1;
+  background: #00b4d8;
+  color: white;
+  padding: 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.left-card .illustration {
+  margin: 20px auto;
+}
+.circle {
+  width: 80px; height: 80px;
+  background: #ffe4c4;
+  border-radius: 50%;
+  margin: auto;
+}
+.body {
+  width: 60px; height: 100px;
+  background: white;
+  margin: 10px auto;
+  border-radius: 10px;
+  position: relative;
+}
+.body::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 20px;
+  transform: translateX(-50%);
+  width: 10px; height: 60px;
+  background: red;
+  border-radius: 5px;
+}
+
+.left-card .quote {
+  font-style: italic;
+  margin-top: 20px;
+}
+
+/* Right card */
+.right-card {
+  flex: 2;
+  padding: 40px;
+}
+
+h1 {
+  color: #222;
+  margin-bottom: 20px;
+}
+
+form label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.analyze-btn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  background: #0077b6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.analyze-btn:hover {
+  background: #023e8a;
+}
+
+#result {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.safe {
+  color: green;
+}
+.danger {
+  color: red;
+}
+
+.history-btn {
+  display: block;
+  margin-top: 20px;
+  text-align: center;
+  padding: 10px;
+  background: #ff6b6b;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.history-btn:hover {
+  background: #d62828;
+}

@@ -1,0 +1,13 @@
+{
+  "age": 45,
+  "gender": "Male", 
+  "height": 170,
+  "weight": 70,
+  "systolic_bp": 120,
+  "diastolic_bp": 80,
+  "cholesterol": "Normal",        // Options: Normal / Above Normal / Well Above Normal
+  "glucose": "Normal",            // Options: Normal / Above Normal / Well Above Normal
+  "smoking": "No",                // Options: Yes / No
+  "alcohol_intake": "No",         // Options: Yes / No
+  "physically_active": "Yes"      // Options: Yes / No
+}
